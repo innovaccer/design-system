@@ -4,6 +4,9 @@ on:
     branches:
       - develop
       
+permissions:
+  contents: read
+
 jobs:
   storybook_deploy:
     name: Deploy storybook

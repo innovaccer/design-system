@@ -8,10 +8,16 @@ on:
         required: true
         default: 'prerelease'
 
+permissions:
+  contents: read
+
 jobs:
   release:
     name: Release tag
     runs-on: ubuntu-latest
+    # git push of the release tag and the version commit below
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v2
       

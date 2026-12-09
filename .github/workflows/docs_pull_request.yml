@@ -4,6 +4,9 @@ on:
   pull_request:
     paths: ['docs/**']
 
+permissions:
+  contents: read
+
 jobs:
   lint_test_build:
     name: lint, test and build

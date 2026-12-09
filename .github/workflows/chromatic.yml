@@ -4,6 +4,9 @@ name: 'Chromatic'
 # Event for the workflow
 on: pull_request
 
+permissions:
+  contents: read
+
 # List of jobs
 jobs:
   chromatic-deployment:
