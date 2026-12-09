@@ -14,7 +14,7 @@ jobs:
 
       - name: Check for release commit
         id: 'is_release_commit'
-        uses: /innovaccer/design-system/actions/check-release-commit@master
+        uses: ./actions/check-release-commit
 
       - uses: actions/setup-node@v1
         if: steps.is_release_commit.outputs.result == 1
@@ -84,7 +84,7 @@ jobs:
 
       - name: notify release
         if: steps.is_release_commit.outputs.result == 1
-        uses: /innovaccer/design-system/actions/notify-release@master
+        uses: ./actions/notify-release
         env:
           GCHAT_PATH: ${{ secrets.GCHAT_PATH }}
 
@@ -102,7 +102,7 @@ jobs:
 
       - name: Check for release commit
         id: 'is_release_commit'
-        uses: /innovaccer/design-system/actions/check-release-commit@master
+        uses: ./actions/check-release-commit
 
       - uses: actions/setup-node@v1
         if: steps.is_release_commit.outputs.result == 1

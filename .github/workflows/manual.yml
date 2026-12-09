@@ -52,6 +52,6 @@ jobs:
         run: git push https://${{ secrets.GH_TOKEN }}@github.com/$GITHUB_REPOSITORY.git HEAD:$GITHUB_REF_NAME 
     
       - name: notify release
-        uses: /innovaccer/design-system/actions/notify-release@master
+        uses: ./actions/notify-release
         env:
           GCHAT_PATH: ${{ secrets.GCHAT_PATH }}
