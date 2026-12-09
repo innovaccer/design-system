@@ -106,6 +106,8 @@ jobs:
       DOCS_BUCKET: webui-mds-docs-prod
     steps:
       - uses: actions/checkout@v2
+        with:
+          persist-credentials: false
 
       - name: Check for release commit
         id: 'is_release_commit'
