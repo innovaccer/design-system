@@ -794,6 +794,13 @@ Begin your commit message with the type of commit (`feat`, `fix`, `docs`,`style`
 
 **For any change in source code of components that changes the API or functioning of the component corresponding story should be updated or a new story should be included**.
 
+## Update Workflow Actions
+
+The actions used by the workflows in `.github/workflows` are recorded in `.github/workflows/actions.lock`.
+**After adding a workflow or changing a `uses:` line, run `gh actions-lock` at the repository root and commit the updated lockfile with your change**: every action a workflow uses must have an entry in it.
+`gh actions-lock` is a GitHub CLI extension: install it once with `gh extension install github/gh-actions-lock`.
+See [Locking workflow dependencies](https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies).
+
 ## Add yourself to the contributor list
 
 We want to make sure everyone is recognized for their contributions !
