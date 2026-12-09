@@ -3,20 +3,27 @@ on:
   push:
     branches:
       - master
+
+permissions:
+  contents: read
+
 jobs:
   release:
     # uncomment next line as soon as visual testing starts working
     # needs: visual_test
     name: Release tag
     runs-on: ubuntu-latest
+    # git push of the release tag below
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v2.8.0
 
       - name: Check for release commit
         id: 'is_release_commit'
-        uses: /innovaccer/design-system/actions/check-release-commit@master
+        uses: ./actions/check-release-commit
 
-      - uses: actions/setup-node@v1
+      - uses: actions/setup-node@v1.4.6
         if: steps.is_release_commit.outputs.result == 1
         with:
           node-version: '20.x'
@@ -31,7 +38,7 @@ jobs:
 
       - name: Upload coverage to Codecov
         if: steps.is_release_commit.outputs.result == 1
-        uses: codecov/codecov-action@v1
+        uses: codecov/codecov-action@v1.5.2
 
       - name: setup git
         if: steps.is_release_commit.outputs.result == 1
@@ -84,7 +91,7 @@ jobs:
 
       - name: notify release
         if: steps.is_release_commit.outputs.result == 1
-        uses: /innovaccer/design-system/actions/notify-release@master
+        uses: ./actions/notify-release
         env:
           GCHAT_PATH: ${{ secrets.GCHAT_PATH }}
 
@@ -98,13 +105,15 @@ jobs:
     env:
       DOCS_BUCKET: webui-mds-docs-prod
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v2.8.0
+        with:
+          persist-credentials: false
 
       - name: Check for release commit
         id: 'is_release_commit'
-        uses: /innovaccer/design-system/actions/check-release-commit@master
+        uses: ./actions/check-release-commit
 
-      - uses: actions/setup-node@v1
+      - uses: actions/setup-node@v1.4.6
         if: steps.is_release_commit.outputs.result == 1
         with:
           node-version: '20.x'

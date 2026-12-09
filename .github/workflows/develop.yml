@@ -4,16 +4,20 @@ on:
     branches:
       - develop
       
+permissions:
+  contents: read
+
 jobs:
   storybook_deploy:
     name: Deploy storybook
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v2.8.0
         with:
           ref: develop
+          persist-credentials: false
 
-      - uses: actions/setup-node@v1
+      - uses: actions/setup-node@v1.4.6
         with:
           node-version: '20.x'
 
@@ -40,9 +44,11 @@ jobs:
     env:
       DOCS_BUCKET: webui-mds-docs-dev
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v2.8.0
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-node@v1
+      - uses: actions/setup-node@v1.4.6
         with:
           node-version: '20.x'
 
@@ -87,9 +93,11 @@ jobs:
       run:
         working-directory: ./docs
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v2.8.0
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-node@v1
+      - uses: actions/setup-node@v1.4.6
         with:
           node-version: '20.x'
 
